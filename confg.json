@@ -1,0 +1,21 @@
+{
+  "thesis_title": "کاربرد مدل‌های زبانی پروتئین در پیش‌بینی نواحی ذاتاً بی‌نظم از روی توالی: مرور مقایسه‌ای روش‌های ارزیابی",
+  "english_title": "Protein Language Models for Sequence-Based Prediction of Intrinsically Disordered Regions: A Comparative Review of Evaluation Methods",
+  "research_question": "در مطالعات پیش‌بینی بی‌نظمی در سطح هر باقی‌مانده، کدام شواهد از بهبود عملکرد مدل‌های زبانی پروتئین نسبت به روش‌های پایه روی مجموعه آزمون مشترک پشتیبانی می‌کنند؟",
+  "candidate_sources": ["Europe PMC"],
+  "search_queries": ["(TITLE_ABS:\"intrinsic disorder\" OR TITLE_ABS:\"intrinsically disordered\" OR TITLE_ABS:\"protein disorder\" OR TITLE_ABS:\"disordered regions\") AND (TITLE_ABS:\"language model\" OR TITLE_ABS:\"language models\" OR TITLE_ABS:\"protein embeddings\")", "(TITLE_ABS:disorder OR TITLE_ABS:disordered) AND (TITLE_ABS:ESM-2 OR TITLE_ABS:ESM2 OR TITLE_ABS:ProtT5 OR TITLE_ABS:ProtBERT)"],
+  "year_from": 2020,
+  "year_to": 2026,
+  "inclusion_criteria": ["پژوهش درباره پیش‌بینی نواحی ذاتاً بی‌نظم در سطح residue با مدل زبانی پروتئین و گزارش ارزیابی کمی"],
+  "exclusion_criteria": ["مطالعات صرفاً مربوط به طبقه‌بندی کل پروتئین یا پیش‌بینی اتصال", "مرورهای ثانویه در مقایسه کمی", "نسخه تکراری یک مطالعه"],
+  "manual_fields": ["decision", "reason", "model", "baseline", "test_set", "label_definition", "homology_control", "metric", "model_score", "baseline_score", "evidence_location"],
+  "crawl": {"delay_seconds": 2,
+            "timeout_seconds": 30,
+            "max_retries": 3,
+            "max_pages_per_query": 3,
+            "page_size": 50},
+  "files": {"raw": "raw.jsonl",
+            "screened": "screened.jsonl",
+            "analysis": "analysis.csv",
+            "log": "crawl_log.jsonl"}
+}
