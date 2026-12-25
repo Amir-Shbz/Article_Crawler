@@ -2,7 +2,7 @@ import datetime, json, os, sys, time
 from pathlib import Path
 from urllib import parse, request, robotparser
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 config = json.loads((ROOT/'config.json').read_text(encoding='utf8'))
 opts = config['crawl']
 EPC, S2 = 'Europe PMC', 'Semantic Scholar'
@@ -28,11 +28,9 @@ def fetch(url, delay, authenticated=False):
                 wait = exc.headers.get('Retry-After', '')
                 time.sleep(int(wait) if wait.isdigit() else 60)
 
-
 def save(fp, row):
     fp.write(json.dumps(row, ensure_ascii=False)+'\n')
     fp.flush()
-
 
 def plan(topic):
     groups = config['keyword_groups']
@@ -47,14 +45,12 @@ def plan(topic):
                S2:expression('', ' | ', ' + ')}
     return dict(topic=topic or config['thesis_title'], terms=sum(groups, []), queries=queries, year=f'{start}-{end}')
 
-
 def normalize(p):
     ids = p.get('externalIds') or {}
     return dict(paperId=p['paperId'], title=p.get('title'), doi=ids.get('DOI'), pmid=ids.get('PubMed') or '',
                 abstractText=p.get('abstract'), pubYear=p.get('year'), citedByCount=p.get('citationCount'),
                 journalTitle=(p.get('journal') or {}).get('name') or p.get('venue'), url=p.get('url') or '',
                 authorString='; '.join(a.get('name') or '' for a in p.get('authors') or []))
-
 
 def collect(source, spec, raw, log):
     url = API[source]
@@ -98,7 +94,6 @@ def collect(source, spec, raw, log):
             break
         params[key] = cursor
 
-
 def run(folder, topic=''):
     folder.mkdir()
     spec = plan(topic)
@@ -110,7 +105,6 @@ def run(folder, topic=''):
             except Exception as exc:
                 save(log, dict(source=source,error=str(exc),incomplete=True))
                 print(source, 'failed:', exc, flush=True)
-
 
 if __name__ == '__main__':
     folder = Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/datetime.datetime.now().strftime('run_%Y%m%d_%H%M%S_%f')

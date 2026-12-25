@@ -4,9 +4,11 @@ import json, subprocess, sys
 
 root = Path(__file__).resolve().parent
 
+src = root / 'src'
+
 def stage(name, folder, *args):
     print('Running:', name, flush=True)
-    return subprocess.run([sys.executable, str(root/name), str(folder), *args]).returncode
+    return subprocess.run([sys.executable, str(src/name), str(folder), *args]).returncode
 
 
 def main():
@@ -30,12 +32,12 @@ def main():
         if html.exists() and any('error' in json.loads(line) for line in html.read_text(encoding='utf8').splitlines()):
             print('WARNING: PubMed errors. See:', html)
     else:
-        folder = root/'pilot' if sys.argv[1]=='pilot' else Path(sys.argv[1]).resolve()
+        folder = Path(sys.argv[1]).resolve()
         if not (folder/'raw.jsonl').is_file():
             print('Missing:', folder/'raw.jsonl')
             return 1
     for i in range(3,9):
-        script = next(root.glob(f'{i:02}_*.py'))
+        script = next(src.glob(f'{i:02}_*.py'))
         if stage(script.name, folder):
             return 1
     print('Journals:', folder/'journals.csv')

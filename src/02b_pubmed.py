@@ -2,9 +2,9 @@ import json, re, sys, time, heapq, urllib.request, urllib.robotparser
 from html.parser import HTMLParser
 from pathlib import Path
 
-BASE ='https://pubmed.ncbi.nlm.nih.gov/'
-AGENT ='StudentLiteratureReview/1.0'
-folder=Path(sys.argv[1])
+BASE = 'https://pubmed.ncbi.nlm.nih.gov/'
+AGENT = 'StudentLiteratureReview/1.0'
+folder = Path(sys.argv[1])
 
 '''
 Tags:
@@ -27,7 +27,7 @@ def fetch(url):
     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':AGENT}),timeout=8) as r:
         return r.read().decode('utf8','replace')
 
-robots=urllib.robotparser.RobotFileParser()
+robots = urllib.robotparser.RobotFileParser()
 robots.parse(
     fetch(BASE+'robots.txt').splitlines()
 )
