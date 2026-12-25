@@ -26,17 +26,16 @@ def main():
             return 1 if partial else 0
         if partial:
             print('WARNING: partial search results. See:', log)
-        if stage('02b_pubmed.py', folder):
-            print('WARNING: PubMed unavailable; using collected metadata.')
-        html = folder/'html_log.jsonl'
-        if html.exists() and any('error' in json.loads(line) for line in html.read_text(encoding='utf8').splitlines()):
-            print('WARNING: PubMed errors. See:', html)
     else:
         folder = Path(sys.argv[1]).resolve()
         if not (folder/'raw.jsonl').is_file():
             print('Missing:', folder/'raw.jsonl')
             return 1
     for i in range(3,9):
+        if i == 6:
+            args = ['--online'] if online or '--crossref' in sys.argv[2:] else []
+            if stage('05b_crossref.py', folder, *args):
+                return 1
         script = next(src.glob(f'{i:02}_*.py'))
         if stage(script.name, folder):
             return 1

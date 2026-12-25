@@ -1,6 +1,5 @@
 {
   "english_title": "Protein Language Models for Sequence-Based Prediction of Intrinsically Disordered Regions: A Comparative Review of Evaluation Methods",
-  "candidate_sources": ["Europe PMC", "Semantic Scholar"],
   "keyword_groups": [
     ["intrinsic disorder", "intrinsically disordered", "protein disorder", "disordered regions", "intrinsic protein disorder", "intrinsically unstructured proteins", "disorder prediction", "disordered residues", "IDRs", "IDPs", "DisProt", "CAID", "CAID2", "disorder", "disordered"],
     ["language model", "language models", "protein embeddings", "protein embedding", "protein representations", "protein sequence embeddings", "protein transformer", "protein transformers", "protein language modeling", "pLMs", "ESM-1b", "ESM1b", "ESM-2", "ESM2", "ESM-3", "ESM3", "ProtT5", "ProtBERT", "ProtTrans", "SeqVec", "Ankh", "ProtAlbert", "ProtXLNet", "ProtT5-XL-U50"]
@@ -8,6 +7,7 @@
   "year_from": 2020,
   "year_to": 2026,
   "manual_fields": ["decision", "reason", "model", "baseline", "test_set", "label_definition", "homology_control", "metric", "model_score", "baseline_score", "evidence_location"],
-  "crawl": {"delay_seconds": 2, "timeout_seconds": 30, "max_retries": 3, "max_pages_per_query": 5, "page_size": 50},
+  "crossref": {"enabled": true, "email": "", "delay_seconds": 1, "timeout_seconds": 15, "max_retries": 2},
+  "crawl": {"delay_seconds": 2, "timeout_seconds": 30, "max_retries": 3, "max_pages_per_query": 3, "page_size": 50},
   "files": {"raw": "raw.jsonl", "screened": "screened.jsonl", "analysis": "analysis.csv", "log": "crawl_log.jsonl"}
 }
